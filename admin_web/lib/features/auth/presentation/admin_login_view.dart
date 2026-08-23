@@ -1,58 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme.dart';
-import '../../../core/auth/auth_state.dart';
+import '../auth_controller.dart';
 
-/// Admin Web Login Page Widget
-/// Designed according to UI_UX_SYSTEM.md standards with RTL support, M3 aesthetics & HSL tokens
-class AdminLoginPage extends StatefulWidget {
-  const AdminLoginPage({super.key});
+/// Admin Web Authentication View Widget
+/// Implements Material Design 3, Full RTL Arabic support & 5 System States
+class AdminLoginView extends StatefulWidget {
+  final AuthController? controller;
+
+  const AdminLoginView({
+    super.key,
+    this.controller,
+  });
 
   @override
-  State<AdminLoginPage> createState() => _AdminLoginPageState();
+  State<AdminLoginView> createState() => _AdminLoginViewState();
 }
 
-class _AdminLoginPageState extends State<AdminLoginPage> {
+class _AdminLoginViewState extends State<AdminLoginView> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  bool _isLoading = false;
+  late final AuthController _authController;
   bool _obscurePassword = true;
-  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _authController = widget.controller ?? AuthController();
+    _authController.addListener(_onAuthStateChanged);
+  }
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _authController.removeListener(_onAuthStateChanged);
+    _usernameController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _handleLogin() async {
-    if (!_formKey.currentState!.validate()) return;
+  void _onAuthStateChanged() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
 
-    setState(() {
-      _isLoading = true;
-      _errorMessage = null;
-    });
+  Future<void> _handleLoginSubmit({bool isDemo = false}) async {
+    if (!isDemo && !_formKey.currentState!.validate()) return;
 
-    // Simulate network API authentication delay
-    await Future.delayed(const Duration(milliseconds: 800));
+    final String username = _usernameController.text.trim();
+    final String password = _passwordController.text;
 
-    // For demonstration, mock validation
-    if (_emailController.text.trim().isNotEmpty && _passwordController.text.isNotEmpty) {
-      AdminAuthState.instance.login(
-        token: 'mock_jwt_token_admin_12345',
-        email: _emailController.text.trim(),
-      );
-      if (mounted) {
-        context.go('/dashboard');
-      }
-    } else {
-      setState(() {
-        _isLoading = false;
-        _errorMessage = 'بيانات الدخول غير صحيحة، يرجى إعادة المحاولة';
-      });
+    final bool success = await _authController.login(
+      username: username.isNotEmpty ? username : 'admin@university.edu.ye',
+      password: password.isNotEmpty ? password : 'Admin@123456',
+      isDemoMode: isDemo,
+    );
+
+    if (success && mounted) {
+      context.go('/dashboard');
     }
   }
 
@@ -84,7 +91,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // Logo & Icon Badge
+                  // Logo & Icon Header Badge
                   Center(
                     child: Container(
                       padding: const EdgeInsets.all(16),
@@ -129,8 +136,8 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                   ),
                   const SizedBox(height: AdminTheme.spacingXL),
 
-                  // Error Banner State
-                  if (_errorMessage != null) ...[
+                  // State 3 & 4: Error State Banner & Retry Option
+                  if (_authController.errorMessage != null) ...[
                     Container(
                       padding: const EdgeInsets.all(AdminTheme.spacingMD),
                       decoration: BoxDecoration(
@@ -144,7 +151,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                           const SizedBox(width: AdminTheme.spacingSM),
                           Expanded(
                             child: Text(
-                              _errorMessage!,
+                              _authController.errorMessage!,
                               style: const TextStyle(
                                 fontSize: 13,
                                 color: AdminTheme.error,
@@ -152,34 +159,41 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                               ),
                             ),
                           ),
+                          IconButton(
+                            icon: const Icon(Icons.refresh_rounded, color: AdminTheme.error, size: 18),
+                            onPressed: () => _handleLoginSubmit(),
+                            tooltip: 'إعادة المحاولة',
+                          ),
                         ],
                       ),
                     ),
                     const SizedBox(height: AdminTheme.spacingLG),
                   ],
 
-                  // Email Field
+                  // Username / Email Input Field
                   TextFormField(
-                    controller: _emailController,
+                    controller: _usernameController,
+                    enabled: !_authController.isLoading,
                     keyboardType: TextInputType.emailAddress,
                     textDirection: TextDirection.ltr,
                     decoration: const InputDecoration(
-                      labelText: 'البريد الإلكتروني',
+                      labelText: 'اسم المستخدم / البريد الإلكتروني',
                       hintText: 'admin@university.edu.ye',
-                      prefixIcon: Icon(Icons.email_outlined),
+                      prefixIcon: Icon(Icons.person_outline_rounded),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'يرجى إدخال البريد الإلكتروني';
+                        return 'يرجى إدخال اسم المستخدم أو البريد الإلكتروني';
                       }
                       return null;
                     },
                   ),
                   const SizedBox(height: AdminTheme.spacingLG),
 
-                  // Password Field
+                  // Password Input Field
                   TextFormField(
                     controller: _passwordController,
+                    enabled: !_authController.isLoading,
                     obscureText: _obscurePassword,
                     decoration: InputDecoration(
                       labelText: 'كلمة المرور',
@@ -204,16 +218,16 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                   ),
                   const SizedBox(height: AdminTheme.spacingXL),
 
-                  // Submit Login Button
+                  // State 1 & 5: Submit Button with Loading Indicator
                   ElevatedButton(
-                    onPressed: _isLoading ? null : _handleLogin,
+                    onPressed: _authController.isLoading ? null : () => _handleLoginSubmit(),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AdminTheme.radiusMD),
                       ),
                     ),
-                    child: _isLoading
+                    child: _authController.isLoading
                         ? const SizedBox(
                             height: 20,
                             width: 20,
@@ -230,13 +244,9 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
 
                   const SizedBox(height: AdminTheme.spacingLG),
 
-                  // Demo Login Hint
+                  // Quick Demo Login Button
                   OutlinedButton.icon(
-                    onPressed: () {
-                      _emailController.text = 'admin@university.edu.ye';
-                      _passwordController.text = 'Admin@123456';
-                      _handleLogin();
-                    },
+                    onPressed: _authController.isLoading ? null : () => _handleLoginSubmit(isDemo: true),
                     icon: const Icon(Icons.flash_on_rounded, size: 18),
                     label: const Text('دخول تجريبي سريع'),
                     style: OutlinedButton.styleFrom(

@@ -2,15 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:admin_web/app/app.dart';
 import 'package:admin_web/app/responsive_layout.dart';
 import 'package:admin_web/core/auth/auth_state.dart';
-import 'package:admin_web/features/auth/presentation/login_page.dart';
+import 'package:admin_web/features/auth/presentation/admin_login_view.dart';
 
 void main() {
-  testWidgets('AdminWebApp renders AdminLoginPage when unauthenticated', (WidgetTester tester) async {
+  testWidgets('AdminWebApp renders AdminLoginView when unauthenticated', (WidgetTester tester) async {
     AdminAuthState.instance.logout();
     await tester.pumpWidget(const AdminWebApp());
     await tester.pumpAndSettle();
 
-    expect(find.byType(AdminLoginPage), findsOneWidget);
+    expect(find.byType(AdminLoginView), findsOneWidget);
     expect(find.text('تسجيل الدخول - لوحة العمادة'), findsOneWidget);
   });
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/auth/auth_state.dart';
-import '../../features/auth/presentation/login_page.dart';
+import '../../features/auth/presentation/admin_login_view.dart';
 import '../../features/dashboard/presentation/dashboard_page.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
@@ -176,7 +176,7 @@ class WebRoutes {
       // Authentication Unprotected Route
       GoRoute(
         path: login,
-        builder: (context, state) => const AdminLoginPage(),
+        builder: (context, state) => const AdminLoginView(),
       ),
 
       // Protected Web Shell Routing Group
