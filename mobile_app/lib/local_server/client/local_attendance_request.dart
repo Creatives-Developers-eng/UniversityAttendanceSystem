@@ -36,4 +36,17 @@ class LocalAttendanceRequest {
     
     return map;
   }
+
+  factory LocalAttendanceRequest.fromMap(Map<String, dynamic> map) {
+    return LocalAttendanceRequest(
+      requestId: map['request_id'] as String,
+      sessionId: map['session_id'] as String,
+      studentId: map['student_id'] as String,
+      deviceIdentifier: map['device_identifier'] as String,
+      nonce: map['nonce'] as String,
+      timestamp: map['timestamp'] as int,
+      attendanceMethod: map['attendance_method'] as String? ?? 'QR',
+      biometricHash: map['biometric_hash'] as String?,
+    );
+  }
 }
