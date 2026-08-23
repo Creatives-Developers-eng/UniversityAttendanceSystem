@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'routes/web_routes.dart';
 import 'theme.dart';
 
 /// Premium Responsive Web Layout Scaffold for Smart Attendance System
@@ -31,6 +33,16 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
   void initState() {
     super.initState();
     _activeNavIndex = widget.selectedIndex;
+  }
+
+  @override
+  void didUpdateWidget(covariant ResponsiveLayout oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedIndex != widget.selectedIndex) {
+      setState(() {
+        _activeNavIndex = widget.selectedIndex;
+      });
+    }
   }
 
   @override
@@ -277,6 +289,8 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
             });
             if (widget.onDestinationSelected != null) {
               widget.onDestinationSelected!(index);
+            } else {
+              context.go(WebRoutes.getRouteFromIndex(index));
             }
           },
           child: Container(
