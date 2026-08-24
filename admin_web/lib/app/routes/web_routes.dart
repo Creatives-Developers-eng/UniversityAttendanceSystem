@@ -8,6 +8,7 @@ import '../../features/semesters/presentation/semesters_view.dart';
 import '../../features/departments/presentation/departments_list_view.dart';
 import '../../features/courses/presentation/courses_list_view.dart';
 import '../../features/sections/presentation/sections_list_view.dart';
+import '../../features/students/presentation/students_list_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
 import 'route_guards.dart';
@@ -211,11 +212,7 @@ class WebRoutes {
           ),
           GoRoute(
             path: students,
-            builder: (context, state) => const _FeatureModuleView(
-              moduleName: 'إدارة الطلاب والشعب',
-              description: 'إدارة سجلات الطلاب، الاستيراد الجماعي، وربط البصمات والأجهزة.',
-              icon: Icons.people_alt_rounded,
-            ),
+            builder: (context, state) => const StudentsListView(),
           ),
           GoRoute(
             path: teachers,
