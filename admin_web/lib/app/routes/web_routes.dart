@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/auth_state.dart';
 import '../../features/auth/presentation/admin_login_view.dart';
 import '../../features/dashboard/presentation/dashboard_view.dart';
+import '../../features/academic_years/presentation/academic_years_list_view.dart';
 import '../../features/departments/presentation/departments_list_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
@@ -255,11 +256,7 @@ class WebRoutes {
           ),
           GoRoute(
             path: academicYears,
-            builder: (context, state) => const _FeatureModuleView(
-              moduleName: 'إدارة الأعوام الدراسية',
-              description: 'إدارة وتفعيل الأعوام الأكاديمية في النظام.',
-              icon: Icons.calendar_today_rounded,
-            ),
+            builder: (context, state) => const AcademicYearsListView(),
           ),
           GoRoute(
             path: semesters,
