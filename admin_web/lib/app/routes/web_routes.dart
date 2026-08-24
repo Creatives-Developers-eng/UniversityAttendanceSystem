@@ -6,6 +6,7 @@ import '../../features/dashboard/presentation/dashboard_view.dart';
 import '../../features/academic_years/presentation/academic_years_list_view.dart';
 import '../../features/semesters/presentation/semesters_view.dart';
 import '../../features/departments/presentation/departments_list_view.dart';
+import '../../features/courses/presentation/courses_list_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
 import 'route_guards.dart';
@@ -225,11 +226,7 @@ class WebRoutes {
           ),
           GoRoute(
             path: courses,
-            builder: (context, state) => const _FeatureModuleView(
-              moduleName: 'إدارة المقررات والشعب',
-              description: 'تحديد المواد الدراسية والشعب والقاعات المخصصة.',
-              icon: Icons.book_rounded,
-            ),
+            builder: (context, state) => const CoursesListView(),
           ),
           GoRoute(
             path: reports,
