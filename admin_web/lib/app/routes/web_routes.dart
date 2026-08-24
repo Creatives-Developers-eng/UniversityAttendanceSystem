@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/auth/auth_state.dart';
 import '../../features/auth/presentation/admin_login_view.dart';
-import '../../features/dashboard/presentation/dashboard_page.dart';
+import '../../features/dashboard/presentation/dashboard_view.dart';
+import '../../features/departments/presentation/departments_list_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
 import 'route_guards.dart';
@@ -198,15 +199,11 @@ class WebRoutes {
           ),
           GoRoute(
             path: dashboard,
-            builder: (context, state) => const AdminDashboardPage(),
+            builder: (context, state) => const DashboardView(),
           ),
           GoRoute(
             path: departments,
-            builder: (context, state) => const _FeatureModuleView(
-              moduleName: 'إدارة الأقسام الأكاديمية',
-              description: 'إضافة، تعديل، وعرض الكليات والأقسام التابعة للجامعة.',
-              icon: Icons.account_balance_rounded,
-            ),
+            builder: (context, state) => const DepartmentsListView(),
           ),
           GoRoute(
             path: students,
@@ -406,7 +403,7 @@ class _FeatureModuleView extends StatelessWidget {
                 Icon(
                   icon,
                   size: 64,
-                  color: AdminTheme.primary.withOpacity(0.3),
+                  color: AdminTheme.primary.withValues(alpha: 0.3),
                 ),
                 const SizedBox(height: AdminTheme.spacingMD),
                 Text(

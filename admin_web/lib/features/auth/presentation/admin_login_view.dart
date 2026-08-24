@@ -78,7 +78,7 @@ class _AdminLoginViewState extends State<AdminLoginView> {
               borderRadius: BorderRadius.circular(AdminTheme.radiusXL),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
+                  color: Colors.black.withValues(alpha: 0.08),
                   blurRadius: 25,
                   offset: const Offset(0, 10),
                 ),
@@ -100,7 +100,7 @@ class _AdminLoginViewState extends State<AdminLoginView> {
                         borderRadius: BorderRadius.circular(AdminTheme.radiusLG),
                         boxShadow: [
                           BoxShadow(
-                            color: AdminTheme.primary.withOpacity(0.3),
+                            color: AdminTheme.primary.withValues(alpha: 0.3),
                             blurRadius: 12,
                             offset: const Offset(0, 4),
                           ),
@@ -141,9 +141,9 @@ class _AdminLoginViewState extends State<AdminLoginView> {
                     Container(
                       padding: const EdgeInsets.all(AdminTheme.spacingMD),
                       decoration: BoxDecoration(
-                        color: AdminTheme.error.withOpacity(0.1),
+                        color: AdminTheme.error.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(AdminTheme.radiusMD),
-                        border: Border.all(color: AdminTheme.error.withOpacity(0.3)),
+                        border: Border.all(color: AdminTheme.error.withValues(alpha: 0.3)),
                       ),
                       child: Row(
                         children: [

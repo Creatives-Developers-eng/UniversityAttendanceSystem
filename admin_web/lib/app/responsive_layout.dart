@@ -91,7 +91,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
         color: AdminTheme.primaryDark,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 15,
             offset: const Offset(4, 0),
           ),
@@ -107,7 +107,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: Colors.white.withOpacity(0.08),
+                  color: Colors.white.withValues(alpha: 0.08),
                   width: 1,
                 ),
               ),
@@ -123,7 +123,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
                     borderRadius: BorderRadius.circular(AdminTheme.radiusMD),
                     boxShadow: [
                       BoxShadow(
-                        color: AdminTheme.primary.withOpacity(0.4),
+                        color: AdminTheme.primary.withValues(alpha: 0.4),
                         blurRadius: 10,
                       ),
                     ],
@@ -220,7 +220,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
             decoration: BoxDecoration(
               border: Border(
                 top: BorderSide(
-                  color: Colors.white.withOpacity(0.08),
+                  color: Colors.white.withValues(alpha: 0.08),
                   width: 1,
                 ),
               ),
@@ -304,7 +304,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
               boxShadow: isSelected
                   ? [
                       BoxShadow(
-                        color: AdminTheme.primary.withOpacity(0.4),
+                        color: AdminTheme.primary.withValues(alpha: 0.4),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       )
@@ -340,8 +340,8 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? Colors.white.withOpacity(0.2)
-                            : AdminTheme.secondary.withOpacity(0.15),
+                            ? Colors.white.withValues(alpha: 0.2)
+                            : AdminTheme.secondary.withValues(alpha: 0.15),
                         borderRadius:
                             BorderRadius.circular(AdminTheme.radiusSM),
                       ),
@@ -563,7 +563,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
             borderRadius: BorderRadius.circular(AdminTheme.radiusXL),
             boxShadow: [
               BoxShadow(
-                color: AdminTheme.primary.withOpacity(0.35),
+                color: AdminTheme.primary.withValues(alpha: 0.35),
                 blurRadius: 20,
                 offset: const Offset(0, 10),
               ),
@@ -581,7 +581,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(AdminTheme.radiusSM),
                       ),
                       child: const Row(
@@ -617,7 +617,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
                     Text(
                       'مراقبة فورية للطلاب والأقسام الأكاديمية والجلسات المزامنة دون أي تأخير.',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.85),
+                        color: Colors.white.withValues(alpha: 0.85),
                         fontSize: 14,
                       ),
                     ),
@@ -653,7 +653,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
               Container(
                 padding: const EdgeInsets.all(AdminTheme.spacingLG),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
+                  color: Colors.white.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -892,7 +892,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
                   ),
                   decoration: BoxDecoration(
                     color: (isPositive ? AdminTheme.success : AdminTheme.error)
-                        .withOpacity(0.1),
+                        .withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(AdminTheme.radiusSM),
                   ),
                   child: Text(
@@ -943,7 +943,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
         children: [
           CircleAvatar(
             radius: 18,
-            backgroundColor: statusColor.withOpacity(0.15),
+            backgroundColor: statusColor.withValues(alpha: 0.15),
             child: Icon(
               Icons.class_outlined,
               size: 20,
@@ -979,7 +979,7 @@ class _ResponsiveLayoutState extends State<ResponsiveLayout> {
               vertical: 4,
             ),
             decoration: BoxDecoration(
-              color: statusColor.withOpacity(0.12),
+              color: statusColor.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(AdminTheme.radiusSM),
             ),
             child: Text(

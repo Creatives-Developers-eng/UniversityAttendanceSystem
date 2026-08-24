@@ -46,12 +46,12 @@ abstract class AdminTheme {
 
   static List<BoxShadow> softShadow = [
     BoxShadow(
-      color: const Color(0xFF0F172A).withOpacity(0.04),
+      color: const Color(0xFF0F172A).withValues(alpha: 0.04),
       blurRadius: 20,
       offset: const Offset(0, 8),
     ),
     BoxShadow(
-      color: const Color(0xFF4F46E5).withOpacity(0.03),
+      color: const Color(0xFF4F46E5).withValues(alpha: 0.03),
       blurRadius: 10,
       offset: const Offset(0, 2),
     ),
@@ -114,7 +114,7 @@ abstract class AdminTheme {
           backgroundColor: primary,
           foregroundColor: Colors.white,
           elevation: 2,
-          shadowColor: primary.withOpacity(0.4),
+          shadowColor: primary.withValues(alpha: 0.4),
           minimumSize: const Size.fromHeight(48),
           padding: const EdgeInsets.symmetric(horizontal: spacingLG, vertical: spacingMD),
           shape: RoundedRectangleBorder(
