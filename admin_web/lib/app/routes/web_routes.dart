@@ -4,6 +4,7 @@ import '../../core/auth/auth_state.dart';
 import '../../features/auth/presentation/admin_login_view.dart';
 import '../../features/dashboard/presentation/dashboard_view.dart';
 import '../../features/academic_years/presentation/academic_years_list_view.dart';
+import '../../features/semesters/presentation/semesters_view.dart';
 import '../../features/departments/presentation/departments_list_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
@@ -260,11 +261,7 @@ class WebRoutes {
           ),
           GoRoute(
             path: semesters,
-            builder: (context, state) => const _FeatureModuleView(
-              moduleName: 'إدارة الفصول الدراسية',
-              description: 'إدارة وتفعيل الفصول الدراسية (الترم الأول / الثاني).',
-              icon: Icons.date_range_rounded,
-            ),
+            builder: (context, state) => const SemestersView(),
           ),
           GoRoute(
             path: sections,
