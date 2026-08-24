@@ -7,6 +7,7 @@ import '../../features/academic_years/presentation/academic_years_list_view.dart
 import '../../features/semesters/presentation/semesters_view.dart';
 import '../../features/departments/presentation/departments_list_view.dart';
 import '../../features/courses/presentation/courses_list_view.dart';
+import '../../features/sections/presentation/sections_list_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
 import 'route_guards.dart';
@@ -262,11 +263,7 @@ class WebRoutes {
           ),
           GoRoute(
             path: sections,
-            builder: (context, state) => const _FeatureModuleView(
-              moduleName: 'إدارة الشعب الدراسية',
-              description: 'إنشاء وضبط الشعب الدراسية للدفعة الأكاديمية.',
-              icon: Icons.meeting_room_rounded,
-            ),
+            builder: (context, state) => const SectionsListView(),
           ),
           GoRoute(
             path: activationCodes,
