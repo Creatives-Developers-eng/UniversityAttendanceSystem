@@ -11,6 +11,7 @@ import '../../features/sections/presentation/sections_list_view.dart';
 import '../../features/students/presentation/students_list_view.dart';
 import '../../features/students/import/student_import_view.dart';
 import '../../features/students/images/student_images_view.dart';
+import '../../features/teachers/presentation/teachers_list_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
 import 'route_guards.dart';
@@ -228,11 +229,7 @@ class WebRoutes {
           ),
           GoRoute(
             path: teachers,
-            builder: (context, state) => const _FeatureModuleView(
-              moduleName: 'إدارة الكادر التدريسي',
-              description: 'إدارة بيانات أعضاء الهيئة التدريسية وإسناد المقررات.',
-              icon: Icons.badge_rounded,
-            ),
+            builder: (context, state) => const TeachersListView(),
           ),
           GoRoute(
             path: courses,
