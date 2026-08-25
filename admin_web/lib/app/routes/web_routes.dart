@@ -12,6 +12,7 @@ import '../../features/students/presentation/students_list_view.dart';
 import '../../features/students/import/student_import_view.dart';
 import '../../features/students/images/student_images_view.dart';
 import '../../features/teachers/presentation/teachers_list_view.dart';
+import '../../features/delegates/presentation/delegates_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
 import 'route_guards.dart';
@@ -41,6 +42,7 @@ class WebRoutes {
   static const String manualAttendance = '/manual-attendance';
   static const String permissions = '/permissions';
   static const String assignments = '/assignments';
+  static const String delegates = '/delegates';
 
   static final GlobalKey<NavigatorState> rootNavigatorKey =
       GlobalKey<NavigatorState>(debugLabel: 'rootNav');
@@ -294,6 +296,10 @@ class WebRoutes {
               description: 'ضبط الأدوار والصلاحيات للمسؤولين والمشرفين.',
               icon: Icons.admin_panel_settings_rounded,
             ),
+          ),
+          GoRoute(
+            path: delegates,
+            builder: (context, state) => const DelegatesView(),
           ),
           GoRoute(
             path: assignments,
