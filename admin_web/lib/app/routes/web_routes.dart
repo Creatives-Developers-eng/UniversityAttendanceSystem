@@ -10,6 +10,7 @@ import '../../features/courses/presentation/courses_list_view.dart';
 import '../../features/sections/presentation/sections_list_view.dart';
 import '../../features/students/presentation/students_list_view.dart';
 import '../../features/students/import/student_import_view.dart';
+import '../../features/students/images/student_images_view.dart';
 import '../responsive_layout.dart';
 import '../theme.dart';
 import 'route_guards.dart';
@@ -26,6 +27,7 @@ class WebRoutes {
   static const String departments = '/departments';
   static const String students = '/students';
   static const String studentImport = '/students/import';
+  static const String studentImages = '/students/images';
   static const String teachers = '/teachers';
   static const String courses = '/courses';
   static const String reports = '/reports';
@@ -219,6 +221,10 @@ class WebRoutes {
           GoRoute(
             path: studentImport,
             builder: (context, state) => const StudentImportView(),
+          ),
+          GoRoute(
+            path: studentImages,
+            builder: (context, state) => const StudentImagesView(),
           ),
           GoRoute(
             path: teachers,
