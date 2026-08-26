@@ -21,8 +21,13 @@ export class AuthService {
   async login(loginDto: LoginDto) {
     const { username, password } = loginDto;
 
-    const user = await this.prisma.user.findUnique({
-      where: { username },
+    const user = await this.prisma.user.findFirst({
+      where: {
+        OR: [
+          { username: username.trim() },
+          { email: username.trim() },
+        ],
+      },
     });
 
     if (!user) {

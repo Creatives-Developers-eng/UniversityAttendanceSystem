@@ -12,10 +12,12 @@ var DevicesService_1;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DevicesService = void 0;
 const common_1 = require("@nestjs/common");
+const jwt_1 = require("@nestjs/jwt");
 const prisma_service_1 = require("../prisma/prisma.service");
 let DevicesService = DevicesService_1 = class DevicesService {
-    constructor(prisma) {
+    constructor(prisma, jwtService) {
         this.prisma = prisma;
+        this.jwtService = jwtService;
         this.logger = new common_1.Logger(DevicesService_1.name);
     }
     async createActivationCode(dto) {
@@ -35,7 +37,7 @@ let DevicesService = DevicesService_1 = class DevicesService {
                 expires_at: expiresAt,
             },
         });
-        this.logger.log(`Activation code generated for user ${user.id}`);
+        this.logger.log(`Activation code generated for user ${user.id}: ${code}`);
         return {
             id: savedCode.id,
             user_id: savedCode.user_id,
@@ -44,25 +46,36 @@ let DevicesService = DevicesService_1 = class DevicesService {
             expires_at: savedCode.expires_at,
         };
     }
-    async bindDevice(dto, currentUserId) {
+    async bindDevice(dto) {
         const { code, device_identifier, device_fingerprint } = dto;
         const activationCode = await this.prisma.activationCode.findFirst({
-            where: { code },
-            include: { user: true },
+            where: { code: code.trim() },
+            include: {
+                user: {
+                    include: {
+                        student: {
+                            include: {
+                                delegates: true,
+                            },
+                        },
+                        teacher: true,
+                    },
+                },
+            },
         });
         if (!activationCode) {
-            throw new common_1.BadRequestException('Invalid activation code');
+            throw new common_1.BadRequestException('رمز التفعيل غير صحيح أو غير موجود');
         }
         if (activationCode.code_state !== prisma_service_1.CodeState.Generated &&
             activationCode.code_state !== prisma_service_1.CodeState.Sent) {
-            throw new common_1.BadRequestException(`Activation code is not valid for use. Current state: ${activationCode.code_state}`);
+            throw new common_1.BadRequestException(`رمز التفعيل تم استخدامه مسبقاً أو غير متاح (${activationCode.code_state})`);
         }
         if (new Date() > new Date(activationCode.expires_at)) {
             await this.prisma.activationCode.update({
                 where: { id: activationCode.id },
                 data: { code_state: prisma_service_1.CodeState.Expired },
             });
-            throw new common_1.BadRequestException('Activation code has expired');
+            throw new common_1.BadRequestException('انتهت صلاحية رمز التفعيل الأكاديمي');
         }
         await this.prisma.activationCode.update({
             where: { id: activationCode.id },
@@ -87,17 +100,41 @@ let DevicesService = DevicesService_1 = class DevicesService {
                 bound_at: new Date(),
             },
         });
-        this.logger.log(`Device ${device_identifier} bound to user ${activationCode.user_id}`);
+        const user = activationCode.user;
+        const isDelegate = (user.student?.delegates && user.student.delegates.some(d => d.is_active)) || false;
+        const payload = {
+            sub: user.id,
+            username: user.username,
+            role: user.role,
+            account_state: user.account_state,
+        };
+        const accessToken = this.jwtService.sign(payload, { expiresIn: '15m' });
+        const refreshToken = this.jwtService.sign(payload, { expiresIn: '7d' });
+        this.logger.log(`Device ${device_identifier} successfully bound to user ${user.username} (${user.role})`);
         return {
-            device_id: savedDevice.id,
-            device_state: savedDevice.device_state,
-            bound_at: savedDevice.bound_at,
+            statusCode: 200,
+            message: 'تم تفعيل وربط الجهاز بنجاح',
+            data: {
+                user_id: user.id,
+                username: user.username,
+                full_name: user.full_name,
+                role: user.role,
+                is_delegate: isDelegate,
+                teacher_type: user.teacher?.teacher_type || null,
+                student_number: user.student?.student_number || null,
+                device_id: savedDevice.id,
+                device_state: savedDevice.device_state,
+                access_token: accessToken,
+                refresh_token: refreshToken,
+                bound_at: savedDevice.bound_at,
+            },
         };
     }
 };
 exports.DevicesService = DevicesService;
 exports.DevicesService = DevicesService = DevicesService_1 = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService,
+        jwt_1.JwtService])
 ], DevicesService);
 //# sourceMappingURL=devices.service.js.map

@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استوديو معاينة واجهات تطبيق الموبايل | University Attendance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <style>
+    :root {
+      --primary: #1E3A8A;
+      --primary-light: #3B82F6;
+      --primary-dark: #172554;
+      --secondary: #0D9488;
+      --surface: #FFFFFF;
+      --surface-dark: #1F2937;
+      --background: #F8FAFC;
+      --background-dark: #111827;
+      --text-primary: #0F172A;
+      --text-primary-dark: #F8FAFC;
+      --text-secondary: #64748B;
+      --text-secondary-dark: #94A3B8;
+      --error: #DC2626;
+      --warning: #D97706;
+      --success: #16A34A;
+      --border: #E2E8F0;
+      --border-dark: #374151;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+      --shadow-device: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 12px #1E293B, 0 0 0 14px #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: #0F172A;
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Studio Header */
+    .studio-header {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    /* Control Toolbar */
+    .studio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      background: #1E293B;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .control-btn {
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .control-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .control-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.5);
+    }
+
+    /* Workspace */
+    .studio-workspace {
+      flex: 1;
+      display: flex;
+      padding: 32px 16px 48px;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 32px;
+      position: relative;
+    }
+
+    /* Role Switcher Sidebar */
+    .role-sidebar {
+      background: #1E293B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 4px;
+    }
+
+    .role-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+      text-align: right;
+    }
+
+    .role-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateX(-4px);
+    }
+
+    .role-card.active {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.8), rgba(13, 148, 136, 0.5));
+      border-color: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.4);
+    }
+
+    .role-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .role-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .role-desc {
+      font-size: 11px;
+      color: #94A3B8;
+    }
+
+    /* Device Showcase Container */
+    .device-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .device-specs-badge {
+      background: #1E293B;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Mobile Device Frame */
+    .device-frame {
+      background: #000000;
+      border-radius: 44px;
+      box-shadow: var(--shadow-device);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Notch & Island */
+    .device-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 24px;
+      background: #1E293B;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .notch-camera {
+      width: 10px;
+      height: 10px;
+      background: #0F172A;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .notch-speaker {
+      width: 40px;
+      height: 4px;
+      background: #0F172A;
+      border-radius: 2px;
+    }
+
+    /* Phone Screen Contents */
+    .phone-screen {
+      flex: 1;
+      background: var(--background);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      position: relative;
+      padding-top: 28px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .phone-screen.dark-mode {
+      background: var(--background-dark);
+      color: var(--text-primary-dark);
+    }
+
+    /* Top Status Bar */
+    .screen-status-bar {
+      padding: 4px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    /* Phone App Bar */
+    .phone-app-bar {
+      background: var(--primary);
+      color: white;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .phone-screen.dark-mode .phone-app-bar {
+      background: var(--surface-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .app-bar-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .app-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Phone Content Scroll Area */
+    .phone-body {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* UI Cards */
+    .ui-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .phone-screen.dark-mode .ui-card {
+      background: var(--surface-dark);
+      border-color: var(--border-dark);
+    }
+
+    .ui-card-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border: none;
+    }
+
+    /* UI Buttons */
+    .ui-btn {
+      width: 100%;
+      height: 48px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .ui-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .ui-btn-outlined {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .phone-screen.dark-mode .ui-btn-outlined {
+      color: var(--primary-light);
+      border-color: var(--primary-light);
+    }
+
+    /* Stats Grid */
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .stat-col {
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Course / Session List Item */
+    .list-item-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .phone-screen.dark-mode .list-item-card {
+      background: var(--surface-dark);
+      border-color: var(--border-dark);
+    }
+
+    .item-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .item-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Badges */
+    .badge {
+      padding: 4px 8px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-success { background: rgba(22, 163, 74, 0.15); color: var(--success); }
+    .badge-warning { background: rgba(217, 119, 6, 0.15); color: var(--warning); }
+    .badge-error   { background: rgba(220, 38, 38, 0.15); color: var(--error); }
+    .badge-primary { background: rgba(59, 130, 246, 0.15); color: var(--primary-light); }
+
+    /* Bottom Navigation Bar */
+    .phone-bottom-nav {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 0 16px;
+      position: sticky;
+      bottom: 0;
+      z-index: 40;
+    }
+
+    .phone-screen.dark-mode .phone-bottom-nav {
+      background: var(--surface-dark);
+      border-color: var(--border-dark);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .phone-screen.dark-mode .nav-item.active {
+      color: var(--primary-light);
+    }
+
+    /* Live QR Container */
+    .qr-box {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto;
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .qr-pattern {
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(45deg, #0F172A 0, #0F172A 8px, #FFFFFF 8px, #FFFFFF 16px);
+      border-radius: 4px;
+    }
+
+    .qr-timer {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Responsive Device Dimensions Presets */
+    .device-small    { width: 320px; height: 568px; }
+    .device-standard { width: 375px; height: 812px; }
+    .device-large    { width: 414px; height: 896px; }
+    .device-tablet   { width: 600px; height: 860px; }
+    .device-landscape{ width: 812px; height: 375px; }
+
+    /* Modal Banner for Snackbars */
+    .toast-msg {
+      position: absolute;
+      bottom: 70px;
+      left: 16px;
+      right: 16px;
+      background: #1E293B;
+      color: white;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 90;
+    }
+
+    .toast-msg.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Studio Header -->
+  <header class="studio-header">
+    <div class="studio-brand">
+      <div class="brand-badge">
+        <span class="material-symbols-rounded">phone_iphone</span>
+      </div>
+      <div>
+        <div class="brand-title">استوديو معاينة واجهات تطبيق الموبايل (01_OWAB_MOBILE)</div>
+        <div class="brand-sub">اختبار التجاوب مع جميع أحجام الشاشات (Responsive Multi-Screen Studio)</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="studio-controls">
+      <!-- Device Preset Switcher -->
+      <div class="control-group">
+        <button class="control-btn" onclick="setDevicePreset('device-small', 'هاتف صغير (320 × 568 - iPhone SE)')">
+          <span class="material-symbols-rounded">phone_android</span> 320px
+        </button>
+        <button class="control-btn active" onclick="setDevicePreset('device-standard', 'هاتف قياسي (375 × 812 - iPhone 13/14)')">
+          <span class="material-symbols-rounded">smartphone</span> 375px
+        </button>
+        <button class="control-btn" onclick="setDevicePreset('device-large', 'هاتف كبير (414 × 896 - Pro Max)')">
+          <span class="material-symbols-rounded">stay_current_portrait</span> 414px
+        </button>
+        <button class="control-btn" onclick="setDevicePreset('device-tablet', 'تابلت / قابل للطي (600 × 860)')">
+          <span class="material-symbols-rounded">tablet</span> 600px
+        </button>
+      </div>
+
+      <!-- Theme & Orientation -->
+      <div class="control-group">
+        <button class="control-btn" id="themeToggleBtn" onclick="toggleDarkMode()">
+          <span class="material-symbols-rounded" id="themeIcon">dark_mode</span> الوضع الليلي
+        </button>
+        <button class="control-btn" onclick="toggleOrientation()">
+          <span class="material-symbols-rounded">screen_rotation</span> تدوير الشاشة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace -->
+  <div class="studio-workspace">
+
+    <!-- Role Switcher Sidebar -->
+    <div class="role-sidebar">
+      <div class="sidebar-title">اختر الشاشة أو الدور للاختبار</div>
+
+      <div class="role-card active" onclick="switchScreen('activation')">
+        <div class="role-icon" style="background: rgba(59, 130, 246, 0.2); color: #3B82F6;">
+          <span class="material-symbols-rounded">phonelink_lock</span>
+        </div>
+        <div>
+          <div class="role-name">1. شاشة التفعيل</div>
+          <div class="role-desc">ربط الهاتف ورمز التفعيل</div>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="switchScreen('student')">
+        <div class="role-icon" style="background: rgba(13, 148, 136, 0.2); color: #0D9488;">
+          <span class="material-symbols-rounded">school</span>
+        </div>
+        <div>
+          <div class="role-name">2. بوابة الطالب</div>
+          <div class="role-desc">المقررات، الغياب، الحرمان</div>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="switchScreen('delegate')">
+        <div class="role-icon" style="background: rgba(245, 158, 11, 0.2); color: #F59E0B;">
+          <span class="material-symbols-rounded">sensors</span>
+        </div>
+        <div>
+          <div class="role-name">3. بوابة المندوب</div>
+          <div class="role-desc">البث الحي، QR، كشف التحضير</div>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="switchScreen('practical')">
+        <div class="role-icon" style="background: rgba(139, 92, 246, 0.2); color: #8B5CF6;">
+          <span class="material-symbols-rounded">biotech</span>
+        </div>
+        <div>
+          <div class="role-name">4. بوابة أستاذ العملي</div>
+          <div class="role-desc">مجموعات المعامل وتقييم التجارب</div>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="switchScreen('theoretical')">
+        <div class="role-icon" style="background: rgba(239, 68, 68, 0.2); color: #EF4444;">
+          <span class="material-symbols-rounded">menu_book</span>
+        </div>
+        <div>
+          <div class="role-name">5. بوابة أستاذ النظري</div>
+          <div class="role-desc">تقارير الحرمان (15% و 20%)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Device Stage -->
+    <div class="device-stage">
+      <div class="device-specs-badge">
+        <span class="material-symbols-rounded" style="font-size: 16px; color: var(--primary-light)">aspect_ratio</span>
+        <span id="deviceSpecsText">هاتف قياسي (375 × 812 - iPhone 13/14)</span>
+        <span>•</span>
+        <span style="color: var(--success); font-weight: 700;">100% RTL & Material 3</span>
+      </div>
+
+      <!-- Device Frame -->
+      <div class="device-frame device-standard" id="deviceFrame">
+        <div class="device-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+
+        <div class="phone-screen" id="phoneScreen">
+          <!-- Top Status Bar -->
+          <div class="screen-status-bar">
+            <span>09:41</span>
+            <div style="display: flex; gap: 4px; align-items: center;">
+              <span class="material-symbols-rounded" style="font-size: 14px;">signal_cellular_alt</span>
+              <span class="material-symbols-rounded" style="font-size: 14px;">wifi</span>
+              <span class="material-symbols-rounded" style="font-size: 14px;">battery_full</span>
+            </div>
+          </div>
+
+          <!-- Dynamic App Bar -->
+          <div class="phone-app-bar" id="appBar">
+            <span class="app-bar-title" id="appBarTitle">تفعيل الجهاز الجامعي</span>
+            <div class="app-bar-actions" id="appBarActions">
+              <button class="icon-btn" onclick="showToast('تمت المزامنة بنجاح')">
+                <span class="material-symbols-rounded">sync</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Screen Body -->
+          <div class="phone-body" id="screenContainer">
+            <!-- Screen Content will be rendered by JS -->
+          </div>
+
+          <!-- Dynamic Bottom Navigation -->
+          <div class="phone-bottom-nav" id="bottomNav" style="display: none;">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Interactive Toast -->
+          <div class="toast-msg" id="toastMsg">
+            <span class="material-symbols-rounded" style="color: var(--success);">check_circle</span>
+            <span id="toastText">تم الإجراء بنجاح</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentScreen = 'activation';
+    let isDarkMode = false;
+    let isLandscape = false;
+    let currentDeviceClass = 'device-standard';
+
+    // Screens Data & Renderers
+    const screens = {
+      activation: {
+        title: 'تفعيل الجهاز الجامعي',
+        showNav: false,
+        render: () => `
+          <div style="text-align: center; padding: 12px 0;">
+            <div style="width: 72px; height: 72px; border-radius: 50%; background: rgba(30, 58, 138, 0.1); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+              <span class="material-symbols-rounded" style="font-size: 40px;">phonelink_lock</span>
+            </div>
+            <h2 style="font-size: 18px; font-weight: 800; color: var(--primary);">تفعيل وتوثيق الهاتف الذكي</h2>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">أدخل رمز التفعيل المستلم من العمادة لربط حسابك الجامعي بهذا الجهاز بأمان</p>
+          </div>
+
+          <div class="ui-card">
+            <label style="font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; display: block;">رمز التفعيل الأكاديمي</label>
+            <input type="text" id="actCodeInput" placeholder="ACT-XXXXXX" value="ACT-STU101" style="width: 100%; height: 48px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; font-size: 18px; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; background: transparent; color: inherit;">
+            <button class="ui-btn" onclick="handleActivationSubmit()">
+              <span class="material-symbols-rounded">check_circle</span> تفعيل وتوثيق الجهاز
+            </button>
+          </div>
+
+          <div style="margin-top: 8px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; text-align: center;">نماذج التفعيل السريع بحسب الدور:</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <button class="ui-btn ui-btn-outlined" style="height: 38px; font-size: 12px;" onclick="quickActivate('student')">
+                <span class="material-symbols-rounded" style="font-size: 16px;">school</span> طالب
+              </button>
+              <button class="ui-btn ui-btn-outlined" style="height: 38px; font-size: 12px;" onclick="quickActivate('delegate')">
+                <span class="material-symbols-rounded" style="font-size: 16px;">sensors</span> مندوب
+              </button>
+              <button class="ui-btn ui-btn-outlined" style="height: 38px; font-size: 12px;" onclick="quickActivate('practical')">
+                <span class="material-symbols-rounded" style="font-size: 16px;">biotech</span> أستاذ عملي
+              </button>
+              <button class="ui-btn ui-btn-outlined" style="height: 38px; font-size: 12px;" onclick="quickActivate('theoretical')">
+                <span class="material-symbols-rounded" style="font-size: 16px;">menu_book</span> أستاذ نظري
+              </button>
+            </div>
+          </div>
+        `
+      },
+      student: {
+        title: 'بوابة الطالب',
+        showNav: true,
+        navItems: [
+          { icon: 'dashboard', label: 'الرئيسية', active: true },
+          { icon: 'menu_book', label: 'المقررات', active: false },
+          { icon: 'history', label: 'السجل', active: false },
+          { icon: 'badge', label: 'بطاقتي', active: false },
+        ],
+        render: () => `
+          <div class="ui-card ui-card-primary">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
+                <span class="material-symbols-rounded" style="font-size: 24px;">school</span>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 15px;">أحمد محمد علي</div>
+                <div style="font-size: 12px; opacity: 0.85;">هندسة البرمجيات - المستوى الرابع</div>
+              </div>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-col">
+                <div class="stat-lbl">معدل الحضور العام</div>
+                <div class="stat-val">93.5%</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-col">
+                <div class="stat-lbl">المقررات النشطة</div>
+                <div class="stat-val">5</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="ui-btn" onclick="showToast('جاري فتح الكاميرا لمسح رمز الحضور QR...')">
+            <span class="material-symbols-rounded">qr_code_scanner</span> مسح رمز الحضور (Dynamic QR)
+          </button>
+
+          <!-- Warning Banner -->
+          <div class="ui-card" style="background: rgba(217, 119, 6, 0.08); border-color: rgba(217, 119, 6, 0.3); display: flex; gap: 12px; align-items: center;">
+            <span class="material-symbols-rounded" style="color: var(--warning); font-size: 28px;">warning</span>
+            <div>
+              <div style="font-weight: 700; font-size: 13px; color: var(--warning);">تنبيه غياب: هندسة المتطلبات</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">بلغت نسبة الغياب 15% (محاضرتان) - اقتراب من الحرمان</div>
+            </div>
+          </div>
+
+          <div style="font-weight: 800; font-size: 14px; margin-top: 4px;">المقررات المسجلة ونسب الحضور</div>
+
+          <div class="list-item-card">
+            <div class="item-avatar"><span class="material-symbols-rounded">data_object</span></div>
+            <div class="item-info">
+              <div class="item-title">معمارية البرمجيات المتقدمة</div>
+              <div class="item-sub">أ.د. قحطان الشجاع • 14/14 محاضرة</div>
+            </div>
+            <span class="badge badge-success">100% ممتاز</span>
+          </div>
+
+          <div class="list-item-card">
+            <div class="item-avatar"><span class="material-symbols-rounded">security</span></div>
+            <div class="item-info">
+              <div class="item-title">أمن الشبكات والمعلومات</div>
+              <div class="item-sub">د. محمد العيدروس • 12/14 محاضرة</div>
+            </div>
+            <span class="badge badge-primary">85.7%</span>
+          </div>
+        `
+      },
+      delegate: {
+        title: 'بوابة المندوب',
+        showNav: true,
+        navItems: [
+          { icon: 'dashboard', label: 'الرئيسية', active: true },
+          { icon: 'sensors', label: 'البث الحي', active: false },
+          { icon: 'people', label: 'الكشف', active: false },
+        ],
+        render: () => `
+          <div class="ui-card ui-card-primary">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <span class="badge" style="background: rgba(255,255,255,0.2); color: white; margin-bottom: 4px;">جلسة حضور نشطة 🟢</span>
+                <div style="font-size: 16px; font-weight: 800;">معمارية البرمجيات (نظري)</div>
+                <div style="font-size: 12px; opacity: 0.85;">القاعة الكبرى C • الدفعة 4</div>
+              </div>
+              <span class="material-symbols-rounded" style="font-size: 36px; opacity: 0.9;">broadcast_on_personal</span>
+            </div>
+          </div>
+
+          <div class="ui-card" style="text-align: center;">
+            <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">رمز الحضور الديناميكي (يتغير كل 10 ثوانٍ)</div>
+            <div class="qr-box">
+              <div class="qr-pattern"></div>
+            </div>
+            <div class="qr-timer">⏳ يتجدد خلال: <span id="timerSec">07</span> ثوانٍ</div>
+          </div>
+
+          <div class="stats-row" style="background: var(--surface); border: 1px solid var(--border); color: var(--text-primary);">
+            <div class="stat-col">
+              <div class="stat-lbl" style="color: var(--text-secondary);">الحاضرون الآن</div>
+              <div class="stat-val" style="color: var(--success);">38</div>
+            </div>
+            <div class="stat-divider" style="background: var(--border);"></div>
+            <div class="stat-col">
+              <div class="stat-lbl" style="color: var(--text-secondary);">إجمالي الطلاب</div>
+              <div class="stat-val">45</div>
+            </div>
+          </div>
+
+          <button class="ui-btn ui-btn-outlined" onclick="showToast('تم إغلاق الجلسة وترحيل كشف الحضور لطابور المزامنة')">
+            <span class="material-symbols-rounded">stop_circle</span> إنهاء الجلسة وتثبيت الحضور
+          </button>
+        `
+      },
+      practical: {
+        title: 'بوابة أستاذ العملي',
+        showNav: true,
+        navItems: [
+          { icon: 'dashboard', label: 'الرئيسية', active: true },
+          { icon: 'meeting_room', label: 'المعامل', active: false },
+          { icon: 'science', label: 'التجربة', active: false },
+        ],
+        render: () => `
+          <div class="ui-card ui-card-primary">
+            <div style="font-size: 16px; font-weight: 800;">معمل هياكل البيانات (مجموعة A)</div>
+            <div style="font-size: 12px; opacity: 0.85;">المعمل 3 • التجربة رقم 6: Binary Search Trees</div>
+            <div class="stats-row" style="margin-top: 10px;">
+              <div class="stat-col"><div class="stat-lbl">إجمالي المجموعة</div><div class="stat-val">24</div></div>
+              <div class="stat-divider"></div>
+              <div class="stat-col"><div class="stat-lbl">تم التقييم</div><div class="stat-val">18</div></div>
+            </div>
+          </div>
+
+          <div style="font-weight: 800; font-size: 14px;">كشف تقييم حضور وتطبيق الطلاب</div>
+
+          <div class="list-item-card">
+            <div class="item-avatar"><span class="material-symbols-rounded">person</span></div>
+            <div class="item-info">
+              <div class="item-title">طارق وضاح الحميري</div>
+              <div class="item-sub">44101001 • التقييم: 9/10</div>
+            </div>
+            <span class="badge badge-success">حاضر ومطبق</span>
+          </div>
+
+          <div class="list-item-card">
+            <div class="item-avatar"><span class="material-symbols-rounded">person</span></div>
+            <div class="item-info">
+              <div class="item-title">عصام يحيى المطري</div>
+              <div class="item-sub">44101002 • لم يكتمل الكود</div>
+            </div>
+            <span class="badge badge-warning">متأخر (5/10)</span>
+          </div>
+
+          <div class="list-item-card">
+            <div class="item-avatar"><span class="material-symbols-rounded">person_off</span></div>
+            <div class="item-info">
+              <div class="item-title">فؤاد نبيل الشهاري</div>
+              <div class="item-sub">44101003 • غياب غير مبرر</div>
+            </div>
+            <span class="badge badge-error">غائب</span>
+          </div>
+
+          <button class="ui-btn" onclick="showToast('تم رصد وحفظ تقييمات المعمل محلياً')">
+            <span class="material-symbols-rounded">save</span> حفظ وإرسال درجات المعمل
+          </button>
+        `
+      },
+      theoretical: {
+        title: 'بوابة أستاذ النظري',
+        showNav: true,
+        navItems: [
+          { icon: 'dashboard', label: 'الرئيسية', active: true },
+          { icon: 'bar_chart', label: 'التقارير', active: false },
+          { icon: 'warning', label: 'الحرمان', active: false },
+        ],
+        render: () => `
+          <div class="ui-card ui-card-primary">
+            <div style="font-size: 16px; font-weight: 800;">مقرر: نظم التشغيل الموزعة</div>
+            <div style="font-size: 12px; opacity: 0.85;">المستوى الرابع • شعبة 1 (إجمالي: 80 طالباً)</div>
+            <div class="stats-row" style="margin-top: 10px;">
+              <div class="stat-col"><div class="stat-lbl">إنذار 15%</div><div class="stat-val" style="color: #FDE047;">6</div></div>
+              <div class="stat-divider"></div>
+              <div class="stat-col"><div class="stat-lbl">حرمان 20%</div><div class="stat-val" style="color: #FCA5A5;">2</div></div>
+            </div>
+          </div>
+
+          <!-- Deprivation Rule Explanation -->
+          <div class="ui-card" style="border-right: 4px solid var(--primary-light);">
+            <div style="font-size: 12px; font-weight: 700; color: var(--primary-light);">لائحة الحرمان والغياب الأكاديمية:</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">• 15% غياب = إصدار إنذار أكاديمي أولي للطالب.<br>• 20% غياب = حرمان نهائي من دخول الامتحان النهائي.</div>
+          </div>
+
+          <div style="font-weight: 800; font-size: 14px;">قائمة الطلاب تحت طائلة الحرمان</div>
+
+          <div class="list-item-card" style="border-right: 3px solid var(--error);">
+            <div class="item-avatar" style="color: var(--error); background: rgba(220,38,38,0.1);"><span class="material-symbols-rounded">block</span></div>
+            <div class="item-info">
+              <div class="item-title">سليم عبد الله العريقي</div>
+              <div class="item-sub">غياب 4 محاضرات (25%) • محروم</div>
+            </div>
+            <span class="badge badge-error">محروم رسمياً</span>
+          </div>
+
+          <div class="list-item-card" style="border-right: 3px solid var(--warning);">
+            <div class="item-avatar" style="color: var(--warning); background: rgba(217,119,6,0.1);"><span class="material-symbols-rounded">warning</span></div>
+            <div class="item-info">
+              <div class="item-title">منير خالد الشميري</div>
+              <div class="item-sub">غياب 3 محاضرات (18.7%) • إنذار</div>
+            </div>
+            <span class="badge badge-warning">إنذار نهائي</span>
+          </div>
+
+          <button class="ui-btn" onclick="showToast('تم تصدير كشف الحرمان بصيغة PDF معتمدة')">
+            <span class="material-symbols-rounded">download</span> تصدير كشف الحرمان للعمادة (PDF)
+          </button>
+        `
+      }
+    };
+
+    function renderScreen() {
+      const config = screens[currentScreen];
+      document.getElementById('appBarTitle').innerText = config.title;
+      document.getElementById('screenContainer').innerHTML = config.render();
+
+      const bottomNav = document.getElementById('bottomNav');
+      if (config.showNav && config.navItems) {
+        bottomNav.style.display = 'flex';
+        bottomNav.innerHTML = config.navItems.map(item => `
+          <div class="nav-item ${item.active ? 'active' : ''}" onclick="showToast('الانتقال إلى تبويب ${item.label}')">
+            <span class="material-symbols-rounded">${item.icon}</span>
+            <span>${item.label}</span>
+          </div>
+        `).join('');
+      } else {
+        bottomNav.style.display = 'none';
+      }
+    }
+
+    function switchScreen(key) {
+      currentScreen = key;
+      document.querySelectorAll('.role-card').forEach(card => card.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      renderScreen();
+    }
+
+    function quickActivate(roleKey) {
+      currentScreen = roleKey;
+      document.querySelectorAll('.role-card').forEach((card, idx) => {
+        card.classList.toggle('active', card.getAttribute('onclick').includes(roleKey));
+      });
+      renderScreen();
+      showToast('تم تفعيل الجهاز بنجاح والانتقال للشاشة الرئيسية');
+    }
+
+    function handleActivationSubmit() {
+      const code = document.getElementById('actCodeInput').value.trim();
+      if (code.includes('DEL')) quickActivate('delegate');
+      else if (code.includes('PRT')) quickActivate('practical');
+      else if (code.includes('THT')) quickActivate('theoretical');
+      else quickActivate('student');
+    }
+
+    function setDevicePreset(presetClass, label) {
+      const frame = document.getElementById('deviceFrame');
+      frame.className = `device-frame ${presetClass}`;
+      currentDeviceClass = presetClass;
+      document.getElementById('deviceSpecsText').innerText = label;
+
+      document.querySelectorAll('.studio-controls .control-btn').forEach(btn => {
+        if (btn.getAttribute('onclick')?.includes(presetClass)) {
+          btn.classList.add('active');
+        } else if (btn.getAttribute('onclick')?.includes('setDevicePreset')) {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function toggleDarkMode() {
+      isDarkMode = !isDarkMode;
+      document.getElementById('phoneScreen').classList.toggle('dark-mode', isDarkMode);
+      document.getElementById('themeIcon').innerText = isDarkMode ? 'light_mode' : 'dark_mode';
+      document.getElementById('themeToggleBtn').classList.toggle('active', isDarkMode);
+    }
+
+    function toggleOrientation() {
+      isLandscape = !isLandscape;
+      if (isLandscape) {
+        setDevicePreset('device-landscape', 'الوضع الأفقي (Landscape 812 × 375)');
+      } else {
+        setDevicePreset('device-standard', 'هاتف قياسي (375 × 812)');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      document.getElementById('toastText').innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // Dynamic timer for QR simulation
+    let count = 10;
+    setInterval(() => {
+      count--;
+      if (count < 0) count = 10;
+      const el = document.getElementById('timerSec');
+      if (el) el.innerText = count < 10 ? '0' + count : count;
+    }, 1000);
+
+    // Initial Render
+    renderScreen();
+  </script>
+</body>
+</html>

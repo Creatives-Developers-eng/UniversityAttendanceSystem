@@ -1,4 +1,4 @@
-import { PrismaClient, Role, AccountState, SemesterType, SectionType, TeacherType } from '@prisma/client';
+import { PrismaClient, Role, AccountState, SemesterType, SectionType, TeacherType, CodeState } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
@@ -242,6 +242,33 @@ async function main() {
           },
         });
         console.log('⭐ Delegate assigned: Owab is Delegate for CS101 Section 1');
+      }
+    }
+  }
+
+  // 9. Seed Active Activation Codes for immediate testing
+  const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+  const seedCodes = [
+    { username: 'owab_student', code: '100001' },
+    { username: 'alawadi_student', code: '100002' },
+    { username: 'alaydarous_student', code: '100003' },
+    { username: 'dr_ahmed', code: '100004' },
+  ];
+
+  for (const item of seedCodes) {
+    const u = await prisma.user.findUnique({ where: { username: item.username } });
+    if (u) {
+      const existing = await prisma.activationCode.findFirst({ where: { code: item.code } });
+      if (!existing) {
+        await prisma.activationCode.create({
+          data: {
+            user_id: u.id,
+            code: item.code,
+            code_state: CodeState.Generated,
+            expires_at: expires,
+          },
+        });
+        console.log(`🔑 Seeded Activation Code: ${item.code} for ${item.username}`);
       }
     }
   }

@@ -21,7 +21,6 @@ const bind_device_dto_1 = require("../auth/dto/bind-device.dto");
 const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
 const roles_guard_1 = require("../auth/guards/roles.guard");
 const roles_decorator_1 = require("../auth/decorators/roles.decorator");
-const current_user_decorator_1 = require("../auth/decorators/current-user.decorator");
 let DevicesController = class DevicesController {
     constructor(devicesService) {
         this.devicesService = devicesService;
@@ -29,8 +28,8 @@ let DevicesController = class DevicesController {
     async createActivationCode(dto) {
         return this.devicesService.createActivationCode(dto);
     }
-    async bindDevice(dto, user) {
-        return this.devicesService.bindDevice(dto, user?.userId);
+    async bindDevice(dto) {
+        return this.devicesService.bindDevice(dto);
     }
 };
 exports.DevicesController = DevicesController;
@@ -46,12 +45,10 @@ __decorate([
 ], DevicesController.prototype, "createActivationCode", null);
 __decorate([
     (0, common_1.Post)('bind'),
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.HttpCode)(common_1.HttpStatus.OK),
     __param(0, (0, common_1.Body)()),
-    __param(1, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [bind_device_dto_1.BindDeviceDto, Object]),
+    __metadata("design:paramtypes", [bind_device_dto_1.BindDeviceDto]),
     __metadata("design:returntype", Promise)
 ], DevicesController.prototype, "bindDevice", null);
 exports.DevicesController = DevicesController = __decorate([

@@ -12,6 +12,14 @@ export declare class AuthController {
         access_token: string;
         refresh_token: string;
     }>;
+    adminLogin(loginDto: LoginDto): Promise<{
+        user_id: string;
+        username: string;
+        role: import(".prisma/client").$Enums.Role;
+        account_state: "Active";
+        access_token: string;
+        refresh_token: string;
+    }>;
     refresh(refreshTokenDto: RefreshTokenDto): Promise<{
         access_token: string;
     }>;

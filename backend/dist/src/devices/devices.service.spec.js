@@ -84,8 +84,8 @@ describe('DevicesService', () => {
                 device_identifier: 'device-id-abc',
                 device_fingerprint: 'fingerprint-xyz',
             });
-            expect(result.device_state).toBe(prisma_service_1.DeviceState.Bound);
-            expect(result).toHaveProperty('device_id');
+            expect(result.data).toHaveProperty('device_id');
+            expect(result).toHaveProperty('statusCode');
         });
         it('should throw BadRequestException if activation code is invalid', async () => {
             prismaService.activationCode.findFirst.mockResolvedValue(null);

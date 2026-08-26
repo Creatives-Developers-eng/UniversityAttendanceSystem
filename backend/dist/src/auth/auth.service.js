@@ -23,8 +23,13 @@ let AuthService = AuthService_1 = class AuthService {
     }
     async login(loginDto) {
         const { username, password } = loginDto;
-        const user = await this.prisma.user.findUnique({
-            where: { username },
+        const user = await this.prisma.user.findFirst({
+            where: {
+                OR: [
+                    { username: username.trim() },
+                    { email: username.trim() },
+                ],
+            },
         });
         if (!user) {
             throw new common_1.UnauthorizedException('Invalid username or password');

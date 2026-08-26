@@ -47,6 +47,19 @@ let EnrollmentsService = EnrollmentsService_1 = class EnrollmentsService {
                 student_id: dto.student_id,
                 section_id: dto.section_id,
             },
+            include: {
+                section: {
+                    include: {
+                        course: true,
+                        teacher: {
+                            include: { user: true },
+                        },
+                    },
+                },
+                student: {
+                    include: { user: true },
+                },
+            },
         });
         this.logger.log(`Student ${dto.student_id} enrolled in section ${dto.section_id}`);
         return enrollment;
@@ -60,8 +73,28 @@ let EnrollmentsService = EnrollmentsService_1 = class EnrollmentsService {
         return this.prisma.enrollment.findMany({
             where,
             include: {
-                student: true,
-                section: true,
+                student: {
+                    include: {
+                        user: true,
+                        department: true,
+                    },
+                },
+                section: {
+                    include: {
+                        course: true,
+                        semester: true,
+                        teacher: {
+                            include: {
+                                user: true,
+                            },
+                        },
+                        sessions: {
+                            include: {
+                                attendances: true,
+                            },
+                        },
+                    },
+                },
             },
         });
     }

@@ -64,8 +64,8 @@ async function bootstrap() {
     res.status(204).end();
   });
 
-  await app.listen(port);
-  logger.log(`Server is running on: http://localhost:${port}/api/v1`);
+  await app.listen(port, '0.0.0.0');
+  logger.log(`Server is running on: http://0.0.0.0:${port}/api/v1 (LAN IP: 10.55.165.233:${port})`);
   logger.log(`Interactive API Documentation: http://localhost:${port}/api/v1/docs`);
 }
 

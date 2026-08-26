@@ -8,18 +8,34 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DevicesModule = void 0;
 const common_1 = require("@nestjs/common");
+const jwt_1 = require("@nestjs/jwt");
+const config_1 = require("@nestjs/config");
 const devices_service_1 = require("./devices.service");
 const devices_controller_1 = require("./devices.controller");
 const prisma_module_1 = require("../prisma/prisma.module");
+const beacon_service_1 = require("./beacon.service");
 let DevicesModule = class DevicesModule {
 };
 exports.DevicesModule = DevicesModule;
 exports.DevicesModule = DevicesModule = __decorate([
     (0, common_1.Module)({
-        imports: [prisma_module_1.PrismaModule],
+        imports: [
+            prisma_module_1.PrismaModule,
+            jwt_1.JwtModule.registerAsync({
+                imports: [config_1.ConfigModule],
+                inject: [config_1.ConfigService],
+                useFactory: (configService) => ({
+                    secret: configService.get('jwt.secret') ||
+                        'super_secret_jwt_key_placeholder',
+                    signOptions: {
+                        expiresIn: '15m',
+                    },
+                }),
+            }),
+        ],
         controllers: [devices_controller_1.DevicesController],
-        providers: [devices_service_1.DevicesService],
-        exports: [devices_service_1.DevicesService],
+        providers: [devices_service_1.DevicesService, beacon_service_1.BackendBeaconService],
+        exports: [devices_service_1.DevicesService, beacon_service_1.BackendBeaconService],
     })
 ], DevicesModule);
 //# sourceMappingURL=devices.module.js.map

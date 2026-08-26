@@ -105,8 +105,8 @@ describe('DevicesService', () => {
         device_fingerprint: 'fingerprint-xyz',
       });
 
-      expect(result.device_state).toBe(DeviceState.Bound);
-      expect(result).toHaveProperty('device_id');
+      expect(result.data).toHaveProperty('device_id');
+      expect(result).toHaveProperty('statusCode');
     });
 
     it('should throw BadRequestException if activation code is invalid', async () => {

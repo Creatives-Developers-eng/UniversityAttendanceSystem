@@ -4,6 +4,7 @@ import {
   NotFoundException,
   Logger,
 } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import {
   PrismaService,
   CodeState,
@@ -16,7 +17,10 @@ import { BindDeviceDto } from '../auth/dto/bind-device.dto';
 export class DevicesService {
   private readonly logger = new Logger(DevicesService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly jwtService: JwtService,
+  ) {}
 
   async createActivationCode(dto: CreateActivationCodeDto) {
     const user = await this.prisma.user.findUnique({
@@ -40,7 +44,7 @@ export class DevicesService {
       },
     });
 
-    this.logger.log(`Activation code generated for user ${user.id}`);
+    this.logger.log(`Activation code generated for user ${user.id}: ${code}`);
 
     return {
       id: savedCode.id,
@@ -51,16 +55,27 @@ export class DevicesService {
     };
   }
 
-  async bindDevice(dto: BindDeviceDto, currentUserId?: string) {
+  async bindDevice(dto: BindDeviceDto) {
     const { code, device_identifier, device_fingerprint } = dto;
 
     const activationCode = await this.prisma.activationCode.findFirst({
-      where: { code },
-      include: { user: true },
+      where: { code: code.trim() },
+      include: {
+        user: {
+          include: {
+            student: {
+              include: {
+                delegates: true,
+              },
+            },
+            teacher: true,
+          },
+        },
+      },
     });
 
     if (!activationCode) {
-      throw new BadRequestException('Invalid activation code');
+      throw new BadRequestException('رمز التفعيل غير صحيح أو غير موجود');
     }
 
     if (
@@ -68,7 +83,7 @@ export class DevicesService {
       activationCode.code_state !== CodeState.Sent
     ) {
       throw new BadRequestException(
-        `Activation code is not valid for use. Current state: ${activationCode.code_state}`,
+        `رمز التفعيل تم استخدامه مسبقاً أو غير متاح (${activationCode.code_state})`,
       );
     }
 
@@ -77,7 +92,7 @@ export class DevicesService {
         where: { id: activationCode.id },
         data: { code_state: CodeState.Expired },
       });
-      throw new BadRequestException('Activation code has expired');
+      throw new BadRequestException('انتهت صلاحية رمز التفعيل الأكاديمي');
     }
 
     // Mark activation code as USED
@@ -107,14 +122,41 @@ export class DevicesService {
       },
     });
 
+    const user = activationCode.user;
+    const isDelegate = (user.student?.delegates && user.student.delegates.some(d => d.is_active)) || false;
+
+    // Generate JWT access & refresh tokens
+    const payload = {
+      sub: user.id,
+      username: user.username,
+      role: user.role,
+      account_state: user.account_state,
+    };
+
+    const accessToken = this.jwtService.sign(payload, { expiresIn: '15m' });
+    const refreshToken = this.jwtService.sign(payload, { expiresIn: '7d' });
+
     this.logger.log(
-      `Device ${device_identifier} bound to user ${activationCode.user_id}`,
+      `Device ${device_identifier} successfully bound to user ${user.username} (${user.role})`,
     );
 
     return {
-      device_id: savedDevice.id,
-      device_state: savedDevice.device_state,
-      bound_at: savedDevice.bound_at,
+      statusCode: 200,
+      message: 'تم تفعيل وربط الجهاز بنجاح',
+      data: {
+        user_id: user.id,
+        username: user.username,
+        full_name: user.full_name,
+        role: user.role,
+        is_delegate: isDelegate,
+        teacher_type: user.teacher?.teacher_type || null,
+        student_number: user.student?.student_number || null,
+        device_id: savedDevice.id,
+        device_state: savedDevice.device_state,
+        access_token: accessToken,
+        refresh_token: refreshToken,
+        bound_at: savedDevice.bound_at,
+      },
     };
   }
 }

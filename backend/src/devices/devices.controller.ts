@@ -13,7 +13,6 @@ import { BindDeviceDto } from '../auth/dto/bind-device.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
 
 @Controller('devices')
 export class DevicesController {
@@ -28,9 +27,8 @@ export class DevicesController {
   }
 
   @Post('bind')
-  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
-  async bindDevice(@Body() dto: BindDeviceDto, @CurrentUser() user: any) {
-    return this.devicesService.bindDevice(dto, user?.userId);
+  async bindDevice(@Body() dto: BindDeviceDto) {
+    return this.devicesService.bindDevice(dto);
   }
 }
